@@ -1,0 +1,5 @@
+node_modules/
+/contract/generated/
+/frontend/src/api/generated/
+/backend/dist/
+/frontend/dist/

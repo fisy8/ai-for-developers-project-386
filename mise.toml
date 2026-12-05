@@ -1,0 +1,73 @@
+[tools]
+node = "24.23.0"
+hk = "2.15.0"
+pitchfork = "2.37.0"
+
+[settings]
+experimental = true
+
+[env]
+API_PORT = "3000"
+WEB_PORT = "5173"
+
+[daemons.api]
+run = "exec npm run dev --workspace=backend"
+ready_cmd = 'curl --fail --silent --max-time 2 --output /dev/null "http://127.0.0.1:$API_PORT/api/health"'
+
+[daemons.web]
+run = 'exec npm run dev --workspace=frontend -- --host 127.0.0.1 --port "$WEB_PORT" --strictPort'
+ready_cmd = 'curl --fail --silent --max-time 2 --output /dev/null "http://127.0.0.1:$WEB_PORT/"'
+
+[tasks.install]
+description = "Install npm workspace dependencies from the lockfile"
+run = "npm ci"
+
+[tasks.generate]
+description = "Generate API artifacts"
+run = [
+  "npm run generate --workspace=contract",
+  "npm run generate:sdk --workspace=frontend",
+]
+
+[tasks.dev]
+description = "Start the backend and frontend development servers"
+run = [
+  { task = "generate" },
+  "mise daemons start",
+]
+
+[tasks.lint]
+description = "Lint backend and frontend sources"
+run = "npm run lint"
+
+[tasks.typecheck]
+description = "Check backend and frontend TypeScript types"
+run = [
+  "npm run typecheck --workspace=backend",
+  "npm run typecheck --workspace=frontend",
+]
+
+[tasks.test]
+description = "Run the smoke test"
+run = "npm run test --workspace=backend"
+
+[tasks.build]
+description = "Build the backend and frontend"
+run = [
+  "npm run build --workspace=backend",
+  "npm run build --workspace=frontend",
+]
+
+[tasks.check]
+description = "Generate API artifacts and run all project checks"
+run = [
+  { task = "generate" },
+  { task = "lint" },
+  { task = "typecheck" },
+  { task = "test" },
+  { task = "build" },
+]
+
+[tasks.setup-hooks]
+description = "Install the repository Git hooks"
+run = "hk install --mise"

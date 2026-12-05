@@ -1,0 +1,11 @@
+{
+  "name": "call-calendar",
+  "private": true,
+  "workspaces": ["backend", "frontend", "contract"],
+  "scripts": {
+    "lint": "oxlint backend frontend"
+  },
+  "devDependencies": {
+    "oxlint": "1.96.0"
+  }
+}
