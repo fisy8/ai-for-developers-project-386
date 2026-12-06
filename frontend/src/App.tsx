@@ -90,7 +90,7 @@ function UnavailablePage({ title }: { title: string }) {
   );
 }
 
-function PageContent() {
+function CurrentPage() {
   switch (window.location.pathname.replace(/\/$/, '')) {
     case bookingPath:
       return <UnavailablePage title={bookingLabel} />;
@@ -105,7 +105,7 @@ export default function App() {
   return (
     <div className={styles.page}>
       <Header />
-      <PageContent />
+      <CurrentPage />
     </div>
   );
 }

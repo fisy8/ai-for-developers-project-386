@@ -27,14 +27,18 @@
   padding-block: 0.5rem;
 }
 
-.brand {
+.brand,
+.navigation a {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
   min-height: 2.75rem;
+  text-decoration: none;
+}
+
+.brand {
+  gap: 0.5rem;
   color: inherit;
   font-weight: 700;
-  text-decoration: none;
 }
 
 .brandIcon {
@@ -49,12 +53,8 @@
 }
 
 .navigation a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem;
   color: var(--muted);
   font-size: 0.875rem;
-  text-decoration: none;
 }
 
 .brand:hover,
