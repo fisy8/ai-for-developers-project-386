@@ -1,0 +1,126 @@
+.page {
+  --ink: #142033;
+  --muted: #46586b;
+  --accent: #c64b09;
+  --accent-hover: #a33b05;
+
+  min-height: 100vh;
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse at 18% 24%, #bfd5f7, transparent 53%),
+    radial-gradient(ellipse at 80% 4%, #f9e1cd, transparent 47%),
+    #eff3f4;
+}
+
+.header {
+  background: #f6f7f8;
+  border-bottom: 1px solid #d8dfe6;
+}
+
+.headerContent {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+  min-height: 3.75rem;
+  padding-block: 0.5rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  color: inherit;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.brandIcon {
+  flex: none;
+  color: var(--accent);
+}
+
+.navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.125rem 1.5rem;
+}
+
+.navigation a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+.brand:hover,
+.navigation a:hover {
+  text-decoration: underline;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+  padding-block: 3.5rem;
+}
+
+.eyebrow {
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: #f7f9fb;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+
+.headline {
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.12;
+}
+
+.summary,
+.featureList {
+  color: var(--muted);
+}
+
+.bookingButton {
+  --button-bg: var(--accent);
+  --button-hover: var(--accent-hover);
+  --button-color: white;
+}
+
+.features {
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid #d8dfe6;
+  border-radius: 1rem;
+  background: #faf9f6;
+  color: inherit;
+  box-shadow: 0 1px 2px #14203314;
+}
+
+.featureList {
+  margin-top: 1rem;
+  padding-inline-start: 1.25rem;
+}
+
+.section {
+  padding-block: 3.5rem;
+}
+
+.backLink {
+  color: var(--ink);
+}
+
+@media (max-width: 47.99em) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding-block: 2rem;
+  }
+}
