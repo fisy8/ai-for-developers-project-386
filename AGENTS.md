@@ -27,3 +27,17 @@ Run from the repo root. Use `mise.toml` as the source of truth for tasks and too
 - Do not preserve backward compatibility.
 - Use Conventional Commits: `type(scope): description` (scope optional).
 - Keep changes in scope. State behavior-changing assumptions and report what you verified or could not verify.
+
+## Agent skills
+
+### Issue tracker
+
+Work is tracked in GitHub Issues. Before creating, reading, or updating tickets, see `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Triage uses the five default labels. For role mappings, see `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+This repo has a single domain context. Before exploring domain behavior or revisiting an architecture decision, see `docs/agents/domain.md`.

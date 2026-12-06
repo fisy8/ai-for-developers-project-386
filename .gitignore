@@ -3,3 +3,4 @@ node_modules/
 /frontend/src/api/generated/
 /backend/dist/
 /frontend/dist/
+.idea
